@@ -1,12 +1,11 @@
 # Workshop: Diseño e Implementación de un Controlador de 2 Capas e Integración con Ecosistema IoT
-**Contexto del Proyecto**
 
-El proyecto forma parte del desarrollo de un sistema inteligente de monitoreo ambiental para hogares. El objetivo es implementar un sistema de monitoreo y alerta de temperatura, capaz de comunicarse en tiempo real mediante el Internet de las Cosas (IoT).
+Este proyecto consiste en desarrollar un sistema de monitoreo y alerta de temperatura que funcione dentro de un ecosistema IoT.  
+El sistema utiliza una arquitectura de **dos capas** con comunicación **I2C**, integrando sensores, actuadores y un dashboard remoto mediante **ThingSpeak**.
 
-El sistema cuenta con una arquitectura de dos capas:
+**Contenido de la Wiki:**
+- Contexto general del proyecto.
+- Diseño e implementación del sistema de control.
+- Integración con la plataforma ThingSpeak.
+- Resultados experimentales y documentación técnica.
 
-Una capa periférica, responsable de medir la temperatura ambiente mediante un sensor analógico (TMP36 o LM35).
-
-Una capa controladora, encargada de recibir los datos del periférico a través del protocolo I2C y activar un actuador (LED) cuando la temperatura supere los 30 °C.
-
-Además, los datos son enviados a la nube mediante ThingSpeak, permitiendo la supervisión remota, la visualización en tiempo real y el análisis histórico.
