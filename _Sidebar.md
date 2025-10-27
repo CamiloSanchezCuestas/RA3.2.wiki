@@ -1,11 +1,11 @@
-/wiki
-├── Home.md
-├── Contexto.md
-├── Diseno-del-Sistema.md
-├── Implementacion.md
-├── Integracion-IoT.md
-├── Resultados-y-Pruebas.md
-├── Diagrama-de-Actividad.md
-├── Documentacion-del-Codigo.md
-├── Conclusiones.md
-└── _Sidebar.md
+# Contenido
+
+- [Home](./Home)
+- [Contexto](./Contexto)
+- [Diseño del sistema](./Diseño)
+- [Implementación](./Implementación)
+- [Integración IoT](./Integración)
+- [Resultados y pruebas](./Resultados)
+- [Diagrama de Actividades](./Diagrama)
+- [Documentación del Código](./Documentación)
+- [Conclusiones](./Conclusiones)
