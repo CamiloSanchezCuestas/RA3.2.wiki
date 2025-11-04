@@ -1,13 +1,44 @@
-# 5. Resultados y Pruebas
+4. Resultados y Pruebas
+4.1 Validación del Sistema
 
-## 5.1 Lectura del Sensor
-Se midieron temperaturas cada segundo durante 5 minutos.  
-Error promedio: ±0.7 °C frente a termómetro de referencia.
+Una vez completada la implementación, se realizaron múltiples pruebas funcionales para verificar la correcta comunicación entre los dos microcontroladores y la transmisión de datos hacia la plataforma ThingSpeak.
+El sistema logró mantener una comunicación estable mediante el bus I2C y una actualización de datos cada segundo, sin pérdida de información entre los módulos.
 
-## 5.2 Comunicación I2C
-Frecuencia estable a 100 kHz sin pérdida de datos.
+Durante las pruebas se comprobó que:
 
-## 5.3 Umbral de Activación
-Cuando la temperatura superó 30 °C:
-- LED encendido correctamente.
-- Actualización de alerta en ThingSpeak < 2 s.
+El sensor TMP36 entregó lecturas coherentes con la temperatura ambiente (margen de error aproximado ±1 °C).
+
+El Arduino esclavo envió los valores de temperatura correctamente al maestro cada ciclo de lectura.
+
+El Arduino maestro respondió de forma inmediata al umbral configurado, activando el LED cuando la temperatura superó los 30 °C.
+
+El script en Python recibió y procesó las lecturas sin interrupciones, realizando el envío continuo de los datos a ThingSpeak.
+
+4.2 Resultados en ThingSpeak
+
+En el canal de ThingSpeak se visualizaron los datos en tiempo real, confirmando la correcta integración del sistema con la nube.
+El panel final incluyó los siguientes elementos:
+
+Gráfica de línea: mostró la evolución de la temperatura en función del tiempo, evidenciando los incrementos y descensos naturales durante la prueba.
+
+Display digital: presentó la temperatura actual capturada por el sensor, actualizada cada segundo.
+
+Indicador LED virtual: reflejó el estado del sistema (encendido cuando la temperatura ≥ 30 °C, apagado cuando < 30 °C).
+
+Estas visualizaciones permitieron verificar de manera remota la respuesta del sistema ante los cambios térmicos y la correcta transmisión de información desde el Arduino maestro hacia la nube.
+
+# 4.3 Comportamiento Observado
+
+Durante las pruebas controladas se generaron variaciones de temperatura al aplicar calor directo al sensor TMP36, lo que permitió validar la respuesta dinámica del sistema:
+
+Temperatura < 30 °C: el LED físico permaneció apagado y el indicador en ThingSpeak mostró “0”.
+
+Temperatura ≥ 30 °C: el LED físico se encendió y ThingSpeak registró un “1” en el campo de estado, activando el LED virtual en la interfaz.
+
+El retardo promedio entre la medición local y la actualización en la nube fue de aproximadamente 1 a 2 segundos, resultado adecuado para un entorno IoT doméstico.
+
+# 4.4 Conclusión de las Pruebas
+
+El sistema cumplió con todos los objetivos planteados para la fase experimental.
+Se validó la correcta integración entre los subsistemas de adquisición, control y comunicación IoT.
+Los resultados demuestran la viabilidad de utilizar una arquitectura de dos capas con Arduinos comunicados por I2C y un enlace a la nube mediante Python y ThingSpeak, como solución funcional para monitoreo ambiental doméstico.
