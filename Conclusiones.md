@@ -1,5 +1,8 @@
-# 8. Conclusiones
+# 7. Conclusiones
 
-El prototipo demuestra la eficiencia de un **controlador distribuido en dos capas** mediante I2C y su integración al ecosistema IoT.  
-El sistema responde correctamente ante variaciones térmicas y publica la información en tiempo real.  
-Su arquitectura modular permite ampliar el proyecto con nuevos sensores o actuadores, escalando hacia sistemas de automatización doméstica más complejos.
+1. El proyecto permitió diseñar e implementar un sistema de monitoreo de temperatura basado en una arquitectura de dos capas, demostrando la eficiencia del protocolo I2C para la comunicación entre microcontroladores y su aplicación en sistemas distribuidos de control.
+2. Se logró la integración exitosa con la plataforma ThingSpeak, permitiendo la visualización y almacenamiento de los datos en la nube en tiempo real, sin necesidad de un módulo Wi-Fi dedicado. Esto se consiguió mediante un puente de comunicación desarrollado en Python, que conectó el sistema físico con el entorno IoT.
+3. El sensor TMP36 presentó un comportamiento estable y preciso dentro del rango operativo, permitiendo una lectura confiable de la temperatura. La implementación de un filtro exponencial en el código del esclavo redujo las variaciones por ruido analógico, mejorando la calidad de los datos enviados.
+4. La lógica de control implementada en el Arduino maestro respondió correctamente a los umbrales definidos: el LED físico y el indicador virtual en ThingSpeak mostraron sincronización precisa ante cambios térmicos reales.
+5. El proyecto evidenció la importancia de la sincronización entre hardware, software y servicios en la nube, consolidando un flujo de comunicación completo desde la adquisición de datos hasta su análisis remoto.
+6. En general, el sistema cumplió los objetivos académicos y funcionales propuestos, demostrando un caso práctico de automatización con enfoque IoT y resaltando la utilidad del diseño modular para futuras ampliaciones, como la incorporación de sensores adicionales o el uso de protocolos de comunicación inalámbrica.
