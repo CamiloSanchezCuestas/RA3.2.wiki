@@ -1,5 +1,6 @@
 # Código del arduino esclavo:
 
+`
 /*
  * ----------------------------------------------------------
  *  Proyecto: 2-Layer Controller Design and IoT Integration
@@ -57,6 +58,7 @@ void sendData() {
 void loop() {
   delay(1000);  // El esclavo espera pasivamente hasta que el master solicite datos
 }
+`
 
 # Código del Arduino maestro:
 
