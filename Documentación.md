@@ -1,51 +1,67 @@
 # Código del arduino esclavo:
 
 ```cpp
+/*
+ * ----------------------------------------------------------
+ *  Proyecto: 2-Layer Controller Design and IoT Integration
+ *  Módulo: Arduino SLAVE
+ *  Función: Lee la temperatura desde el sensor TMP36 y la
+ *            envía al Arduino MASTER vía comunicación I2C.
+ * ----------------------------------------------------------
+ */
+
 #include <Wire.h>               // Librería para comunicación I2C
 
 const int sensorPin = A0;       // Pin analógico conectado al sensor TMP36
-const byte SLAVE_ADDR = 8;      // Dirección I2C del esclavo
-float lastTemp = 0;             // Última lectura suavizada
+const byte SLAVE_ADDR = 8;      // Dirección I2C del esclavo (debe coincidir en el master)
+float lastTemp = 0;             // Variable para almacenar la última lectura suavizada
 
 void setup() {
   analogReference(DEFAULT);     // Referencia analógica a 5V
-  Wire.begin(SLAVE_ADDR);       // Inicializa como esclavo
-  Wire.onRequest(sendData);     // Función al ser consultado por el master
+  Wire.begin(SLAVE_ADDR);       // Inicializa el Arduino como esclavo con la dirección indicada
+  Wire.onRequest(sendData);     // Define la función que se ejecutará cuando el master solicite datos
 }
 
+/*
+ * Función que obtiene la temperatura promediando varias lecturas
+ * y aplicando un filtro exponencial para suavizar el ruido.
+ */
 float getTemperature() {
-  const int samples = 10;
+  const int samples = 10;       // Número de muestras para promediar
   float total = 0;
 
   for (int i = 0; i < samples; i++) {
-    int reading = analogRead(sensorPin);
-    float voltage = reading * (5.0 / 1023.0);
-    float tempC = (voltage - 0.5) * 100.0;
+    int reading = analogRead(sensorPin);            // Lee el valor analógico (0–1023)
+    float voltage = reading * (5.0 / 1023.0);       // Convierte a voltaje real
+    float tempC = (voltage - 0.5) * 100.0;          // Conversión TMP36: 10 mV/°C con offset de 0.5V
     total += tempC;
-    delay(10);
+    delay(10);                                      // Pequeño retardo entre muestras
   }
 
-  float newTemp = total / samples;
-  lastTemp = (0.85 * lastTemp) + (0.15 * newTemp);  // Filtro exponencial
-  return lastTemp;
+  float newTemp = total / samples;                  // Promedio de las muestras
+  lastTemp = (0.85 * lastTemp) + (0.15 * newTemp);  // Filtro de media móvil exponencial
+  return lastTemp;                                  // Retorna el valor suavizado
 }
 
+/*
+ * Función que envía la temperatura actual al Arduino master.
+ * Se divide en parte entera y decimal para transmitir solo 2 bytes.
+ */
 void sendData() {
   float temperatureC = getTemperature();
-  int tempInt = (int)temperatureC;
-  int tempDec = (int)((temperatureC - tempInt) * 100);
-  Wire.write(tempInt);
-  Wire.write(tempDec);
+  int tempInt = (int)temperatureC;                  // Parte entera
+  int tempDec = (int)((temperatureC - tempInt) * 100); // Parte decimal (2 dígitos)
+  Wire.write(tempInt);                              // Envío byte entero
+  Wire.write(tempDec);                              // Envío byte decimal
 }
 
 void loop() {
-  delay(1000);  // Espera pasiva
+  delay(1000);  // El esclavo espera pasivamente hasta que el master solicite datos
 }
+
 ```
-
-
 # Código del Arduino maestro:
-
+```cpp
 /*
  * ----------------------------------------------------------
  *  Proyecto: 2-Layer Controller Design and IoT Integration
@@ -88,8 +104,9 @@ void loop() {
   delay(1000);                       // Espera 1 segundo antes de la siguiente lectura
 }
 
+```
 # Código del script en Python:
-
+```cpp
 """
 ----------------------------------------------------------
 Proyecto: 2-Layer Controller Design and IoT Integration
@@ -150,3 +167,4 @@ while True:
         # Captura errores de conexión o comunicación
         print("Error:", e)
         time.sleep(5)
+```
