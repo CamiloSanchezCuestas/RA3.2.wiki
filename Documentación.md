@@ -1,3 +1,5 @@
+# 6. Documentación de códigos
+
 # Código del arduino esclavo:
 
 ```cpp
