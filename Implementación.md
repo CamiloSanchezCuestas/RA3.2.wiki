@@ -55,3 +55,4 @@ En el canal de ThingSpeak se crearon los siguientes elementos:
 3. Indicador tipo LED que cambia de estado según el valor recibido del Arduino maestro.
 
 <img width="1364" height="765" alt="image" src="https://github.com/user-attachments/assets/36ea5723-4fe0-4e7a-b9dc-86ca50c07642" />
+_Figura 4. Interfaz configurada de ThingSpeak_
