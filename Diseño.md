@@ -5,7 +5,14 @@ El sistema implementa una arquitectura de control en dos capas, compuesta por un
 
 Controlador (Master): recibe los datos enviados por el periférico, ejecuta la lógica de control, determina si la temperatura supera el umbral de 30 °C y, en caso afirmativo, activa el actuador (LED de alerta).
 
+![WhatsApp Image 2025-11-05 at 08 19 17_c5b6b41bytutyut](https://github.com/user-attachments/assets/7dd321b4-6416-4419-827f-45c35c28809f)
+
+
+
 Periférico (Slave): realiza la lectura periódica (cada 1 s) de la temperatura ambiente a través del sensor TMP36 y transmite el valor digitalizado al controlador maestro.
+
+![WhatsApp Image 2025-11-05 at 08 19 17_c5b6b41b](https://github.com/user-attachments/assets/fd9517cc-b76e-44b2-ae35-c188f5c63bb3)
+
 
 Esta arquitectura modular facilita la escalabilidad del sistema, permitiendo la incorporación de nuevos sensores o actuadores en futuras versiones.
 
