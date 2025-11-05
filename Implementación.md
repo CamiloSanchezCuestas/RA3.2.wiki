@@ -31,7 +31,7 @@ Flujo de funcionamiento:
 4. Envío de los datos por puerto serial hacia el script Python.
 
 ![WhatsApp Image 2025-11-05 at 08 19 17_bbeba021](https://github.com/user-attachments/assets/9a198fed-2a1b-452e-9d8b-e521d150234d)
-
+_Figura 3. Montaje completo y funcional_
 
 ## 3.4 Integración con ThingSpeak mediante Python
 
