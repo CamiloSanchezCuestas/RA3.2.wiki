@@ -30,6 +30,9 @@ Flujo de funcionamiento:
 3. Activación o apagado del LED según la condición.
 4. Envío de los datos por puerto serial hacia el script Python.
 
+![WhatsApp Image 2025-11-05 at 08 19 17_bbeba021](https://github.com/user-attachments/assets/9a198fed-2a1b-452e-9d8b-e521d150234d)
+
+
 ## 3.4 Integración con ThingSpeak mediante Python
 
 Dado que no se utilizó un módulo Wi-Fi, se desarrolló un programa en Python encargado de la comunicación entre el Arduino maestro y ThingSpeak.
@@ -50,3 +53,5 @@ En el canal de ThingSpeak se crearon los siguientes elementos:
 1. Gráfica de líneas para el historial de temperatura a lo largo del tiempo.
 2. Indicador tipo display que muestra la temperatura actual.
 3. Indicador tipo LED que cambia de estado según el valor recibido del Arduino maestro.
+
+<img width="1364" height="765" alt="image" src="https://github.com/user-attachments/assets/36ea5723-4fe0-4e7a-b9dc-86ca50c07642" />
