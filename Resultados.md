@@ -39,6 +39,7 @@ El retardo promedio entre la medición local y la actualización en la nube fue 
 
 
 ![WhatsApp Image 2025-11-05 at 09 04 37_ee05eb6a](https://github.com/user-attachments/assets/b087383d-eaaf-45dc-8719-553ed6182c15)
+
 _Figura 5. Interfaz de ThingSpeak con alerta encendida por superar los 30°C_
 
 ## 4.4 Conclusión de las Pruebas
